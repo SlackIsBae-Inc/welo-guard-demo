@@ -359,3 +359,96 @@ body {
   color: #A8B2C3;
   text-decoration: none;
 }
+
+/* ============================================================
+   HOLIDAY THEME — delete this block to revert
+   ============================================================ */
+:root {
+  --holiday-red: #D62839;
+  --holiday-green: #2E9E5B;
+  --holiday-gold: #F5C542;
+}
+
+body { background: linear-gradient(180deg, #0A1A14 0%, #0A0F1E 60%); }
+
+/* Snowfall */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(3px 3px at 80px 120px, #fff, transparent),
+    radial-gradient(2px 2px at 140px 60px, #fff, transparent),
+    radial-gradient(3px 3px at 200px 180px, #fff, transparent),
+    radial-gradient(2px 2px at 260px 90px, #fff, transparent),
+    radial-gradient(2px 2px at 320px 210px, #fff, transparent);
+  background-size: 340px 240px;
+  opacity: 0.7;
+  animation: snowfall 14s linear infinite;
+}
+@keyframes snowfall {
+  from { background-position: 0 0; }
+  to { background-position: 40px 240px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
+
+/* Nav: candy-cane stripe */
+.nav {
+  border-bottom: 4px solid transparent;
+  border-image: repeating-linear-gradient(135deg, var(--holiday-red) 0 12px, #fff 12px 24px) 1;
+}
+.nav__logo::before { content: "🎄 "; }
+.nav__btn, .hero__cta, .btn--primary {
+  background: var(--holiday-red);
+  box-shadow: 0 0 0 2px rgba(245,197,66,0.5);
+}
+
+/* Hero */
+.hero__eyebrow { color: var(--holiday-gold); }
+.hero__eyebrow::before { content: "❄ "; }
+.hero__eyebrow::after { content: " ❄"; }
+.hero__headline {
+  background: linear-gradient(90deg, #ff6b6b, #ffffff 50%, #5fd38d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero__cta::after { content: " 🎁"; }
+
+/* Accents: blue -> green/gold */
+.section__eyebrow,
+.feature__eyebrow,
+.cta-card__eyebrow { color: var(--holiday-gold); }
+.card__tag,
+.card__link { color: var(--holiday-green); }
+.card--sentinel .card__tag,
+.card--sentinel .card__link,
+.feature--teal .feature__eyebrow { color: var(--holiday-red); }
+.feature__bullets li::before { content: "★"; color: var(--holiday-gold); }
+.feature--teal .feature__bullets li::before { color: var(--holiday-gold); }
+
+/* Cards & panels */
+.card, .cta-card, .feature__screen { border-color: rgba(245,197,66,0.25); }
+.card:hover { border-color: var(--holiday-green); }
+.btn--outline { border-color: var(--holiday-green); }
+.cta-card__eyebrow::before { content: "🎅 "; }
+
+/* String-light divider */
+.section-divider {
+  height: 6px;
+  background: repeating-linear-gradient(90deg,
+    var(--holiday-red) 0 14px, transparent 14px 28px,
+    var(--holiday-gold) 28px 42px, transparent 42px 56px,
+    var(--holiday-green) 56px 70px, transparent 70px 84px);
+  opacity: 0.6;
+  border-radius: 3px;
+}
+
+/* Footer */
+.footer { border-top-color: rgba(245,197,66,0.25); }
+.footer__logo::after { content: " ⛄"; }
