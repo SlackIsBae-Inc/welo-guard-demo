@@ -6,6 +6,51 @@ body {
   line-height: 1.5;
 }
 
+/* HOLIDAY DECOR */
+.decor {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.snowflake {
+  position: absolute;
+  top: -40px;
+  color: rgba(255,255,255,0.85);
+  font-size: 22px;
+  animation: snowfall linear infinite;
+}
+@keyframes snowfall {
+  0%   { transform: translateY(-40px) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+.candy-cane {
+  position: absolute;
+  width: 14px;
+  height: 110px;
+  margin-top: 28px;
+  background: repeating-linear-gradient(45deg, #ffffff 0 8px, #e11d48 8px 16px);
+  border-radius: 0 0 7px 7px;
+  opacity: 0.9;
+}
+.candy-cane::before {
+  content: "";
+  position: absolute;
+  top: -28px;
+  left: 0;
+  width: 22px;
+  height: 14px;
+  border: 14px solid #e11d48;
+  border-bottom: none;
+  border-left-color: #ffffff;
+  border-radius: 28px 28px 0 0;
+  box-sizing: content-box;
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowflake { animation: none; top: 20%; }
+}
+
 /* NAV */
 .nav {
   display: flex;
